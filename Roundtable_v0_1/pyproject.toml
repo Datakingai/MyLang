@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roundtable-lang-prototype"
+version = "0.1.0"
+description = "Experimental language for numerical and AI workflows"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+numeric = ["numpy>=1.24"]
+torch = ["torch>=2.0"]
+
+[project.scripts]
+roundtable = "roundtable.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["roundtable*"]
+

@@ -1,0 +1,20 @@
+# Python-style simplicity, brace blocks, Rust-inspired immutable bindings.
+fn greet(name: str) -> str {
+    return "Welcome to the round table, " + name + "!"
+}
+
+"Jdawg" |> greet |> print
+
+fn scale(value: f64, factor: f64) -> f64 {
+    return value * factor
+}
+
+let answer = 21.0 |> scale(2.0)
+print("Pipeline result:", answer)
+
+let mut total: i64 = 0
+for i in range(5) {
+    total += i
+}
+assert total == 10
+print("Loop result:", total)

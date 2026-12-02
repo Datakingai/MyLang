@@ -1,0 +1,39 @@
+# A real, small neural network learns XOR with manual backpropagation.
+# Run: python run.py run examples/train_numpy.rt
+use numpy as np
+
+fn sigmoid(x: tensor) -> tensor {
+    return 1.0 / (1.0 + np.exp(-x))
+}
+
+let rng = np.random.default_rng(7)
+let x = np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])
+let y = np.array([[0.0], [1.0], [1.0], [0.0]])
+let mut w1 = rng.normal(0.0, 1.0, (2, 8))
+let mut b1 = np.zeros((1, 8))
+let mut w2 = rng.normal(0.0, 1.0, (8, 1))
+let mut b2 = np.zeros((1, 1))
+let rate = 1.0
+
+for epoch in range(6000) {
+    let hidden = (x @ w1 + b1) |> sigmoid
+    let predicted = (hidden @ w2 + b2) |> sigmoid
+    # Binary cross-entropy + sigmoid derivative, averaged over four examples.
+    let dz2 = (predicted - y) / 4.0
+    let dw2 = hidden.T @ dz2
+    let db2 = np.sum(dz2, axis=0, keepdims=true)
+    let dz1 = (dz2 @ w2.T) * hidden * (1.0 - hidden)
+    let dw1 = x.T @ dz1
+    let db1 = np.sum(dz1, axis=0, keepdims=true)
+    w1 -= rate * dw1
+    b1 -= rate * db1
+    w2 -= rate * dw2
+    b2 -= rate * db2
+}
+
+let final_hidden = (x @ w1 + b1) |> sigmoid
+let probabilities = (final_hidden @ w2 + b2) |> sigmoid
+let labels = probabilities > 0.5
+print("XOR probabilities:", probabilities.ravel())
+print("XOR predictions:", labels.astype(int).ravel())
+assert np.array_equal(labels, y > 0.5), "XOR training did not converge"

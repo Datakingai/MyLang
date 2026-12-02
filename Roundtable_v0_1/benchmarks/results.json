@@ -1,0 +1,37 @@
+{
+  "algorithm": "scalar logistic recurrence: state = 3.99 * state * (1.0 - state)",
+  "steps": 1000000,
+  "repeats": 7,
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "cold_frontend_and_native_build_seconds": 0.05055741800015312,
+  "samples_seconds": {
+    "python": [
+      0.02954441500014582,
+      0.035797085000012885,
+      0.04390684700001657,
+      0.052101302000210126,
+      0.031224081999880582,
+      0.028343681000023935,
+      0.02941858600024716
+    ],
+    "native": [
+      0.0040097679998325475,
+      0.002977331999773014,
+      0.005153740999958245,
+      0.004942043000028207,
+      0.0029716389999521198,
+      0.002650824999818724,
+      0.0026956889996654354
+    ]
+  },
+  "median_seconds": {
+    "python": 0.031224081999880582,
+    "native": 0.002977331999773014
+  },
+  "warm_speedup": 10.487269139706639,
+  "python_result": 0.14474870327521505,
+  "native_result": 0.14474870327521505,
+  "scope": "One scalar CPU loop, not neural-network or AGI performance. Warm timings exclude native compilation. Python loop locals are untyped to avoid per-iteration contract overhead."
+}

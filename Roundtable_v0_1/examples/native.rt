@@ -1,0 +1,11 @@
+# Numerical loop compiled to C, then to native machine code by your C compiler.
+@native
+fn evolve(seed: f64, steps: i64) -> f64 {
+    let mut state: f64 = seed
+    for i in range(steps) {
+        state = 3.99 * state * (1.0 - state)
+    }
+    return state
+}
+
+print("Native result:", evolve(0.12345, 1000000))

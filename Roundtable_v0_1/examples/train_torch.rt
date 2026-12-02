@@ -1,0 +1,25 @@
+# Optional: install PyTorch for your hardware using https://pytorch.org/get-started/locally/
+# GPU path is illustrative; choose the device explicitly. CPU works too.
+use torch
+
+torch.manual_seed(7)
+let device = "cuda" if torch.cuda.is_available() else "cpu"
+let x = torch.tensor([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]], device=device)
+let y = torch.tensor([[0.0], [1.0], [1.0], [0.0]], device=device)
+let model = torch.nn.Sequential(torch.nn.Linear(2, 8), torch.nn.Tanh(), torch.nn.Linear(8, 1)).to(device)
+let optimizer = torch.optim.Adam(model.parameters(), lr=0.03)
+let criterion = torch.nn.BCEWithLogitsLoss()
+
+for step in range(1200) {
+    optimizer.zero_grad()
+    let logits = model(x)
+    let loss = criterion(logits, y)
+    loss.backward()
+    optimizer.step()
+}
+
+let probabilities = model(x).detach().sigmoid()
+let labels = probabilities > 0.5
+print("Device:", device)
+print("XOR probabilities:", probabilities.cpu())
+assert torch.equal(labels, y > 0.5), "XOR training did not converge"
